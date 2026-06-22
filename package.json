@@ -1,0 +1,17 @@
+{
+  "name": "animal-server",
+  "version": "1.0.0",
+  "description": "간단한 서버 만들기 연습",
+  "license": "CC0-1.0",
+  "author": "정재원",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "axios": "^1.18.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  }
+}

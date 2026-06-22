@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>동물 울음소리 보내주는 서버</title>
+</head>
+
+<body>
+  <div id="animal-sound"></div>
+  <input type="text" placeholder="동물 이름">
+  <button onclick="getSound()">요청 보내기</button>
+  <script type="module">
+    async function getSound() {
+      const animal = document.querySelector("input").value;
+
+      const response = await fetch(
+        `http://localhost:12345/${animal}`
+      );
+
+      const sound = await response.text();
+
+      document.getElementById("animal-sound").innerHTML = sound;
+    }
+    document.querySelector("button").addEventListener("click", getSound);
+  </script>
+</body>
+
+</html>
